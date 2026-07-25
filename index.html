@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    line-height:1.6;
+}
+
+header{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    background:#111827;
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#38bdf8;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    margin-left:20px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#38bdf8;
+}
+
+section{
+    padding:100px 8%;
+}
+
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    min-height:100vh;
+    flex-wrap:wrap;
+}
+
+.hero-text{
+    max-width:600px;
+}
+
+.hero h1{
+    font-size:55px;
+}
+
+.hero h1 span{
+    color:#38bdf8;
+}
+
+.hero p{
+    margin:20px 0;
+    color:#cbd5e1;
+}
+
+.btn{
+    display:inline-block;
+    background:#38bdf8;
+    color:white;
+    text-decoration:none;
+    padding:12px 25px;
+    border-radius:8px;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#0284c7;
+}
+
+.profile-box{
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    border:5px solid #38bdf8;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    color:#94a3b8;
+    background:#1e293b;
+}
+
+/* Section Title */
+
+.title{
+    text-align:center;
+    font-size:40px;
+    color:#38bdf8;
+    margin-bottom:40px;
+}
+
+/* About */
+
+.about{
+    background:#1e293b;
+    border-radius:15px;
+    padding:40px;
+}
+
+/* Projects */
+
+.project-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.project{
+    background:#1e293b;
+    padding:25px;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.project:hover{
+    transform:translateY(-10px);
+}
+
+.project h3{
+    margin-bottom:10px;
+    color:#38bdf8;
+}
+.insta-link {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #E1306C;
+  color: rgb(223, 219, 219);
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 30px;
+  transition: 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}/* प्रोजेक्ट्स के लिए स्लाइड एनीमेशन */
+@keyframes slideInFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* एनीमेशन लागू करना और टाइमिंग सेट करना */
+.project {
+  animation: slideInFromLeft 0.8s ease-out forwards;
+}
+
+.project:nth-child(1) { animation-delay: 0.2s; }
+.project:nth-child(2) { animation-delay: 0.4s; }
+.project:nth-child(3) { animation-delay: 0.6s; }
+
+.insta-link:hover {
+  background-color: #C13584;
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(225, 48, 108, 0.5);
+}
+
+/* Skills */
+
+.skills{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+}
+
+.skill{
+    background:#1e293b;
+    text-align:center;
+    padding:20px;
+    border-radius:12px;
+    transition:.3s;
+}
+
+.skill:hover{
+    background:#38bdf8;
+}
+
+/* Contact */
+
+.contact-container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.social a{
+    display:block;
+    color:#38bdf8;
+    margin-bottom:10px;
+    text-decoration:none;
+}
+
+form input,
+form textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:8px;
+    outline:none;
+}
+
+form textarea{
+    resize:none;
+    height:150px;
+}
+
+button{
+    background:#38bdf8;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0284c7;
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    background:#111827;
+    color:#94a3b8;
+}
+
+@media(max-width:768px){
+
+.hero{
+    flex-direction:column-reverse;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:40px;
+}
+
+.profile-box{
+    margin-bottom:30px;
+}
+
+.contact-container{
+    grid-template-columns:1fr;
+}
+
+header{
+    flex-direction:column;
+}
+
+nav{
+    margin-top:10px;
+}
+}
+</style><div style="text-align: center; margin: 30px 0;">
+  <p style="color: #fff; font-size: 18px; margin-bottom: 10px;">मेरे और भी डिज़ाइन यहाँ देखें:</p>
+  
+  <a href="https://www.instagram.com/primethumb" target="_blank" class="insta-link">
+    📸 Prime Thumb (Instagram)
+  </a>
+</div>
+
+</head>
+<body>
+
+<header>
+
+<div class="logo">Portfolio</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#projects">Projects</a>
+<a href="#skills">Skills</a>
+<a href="#contact">Contact</a>
+</nav>
+
+</header>
+
+<!-- Hero -->
+
+<section class="hero" id="home">
+
+<div class="hero-text">
+
+<h1>नमस्ते, मैं </> thumbnail bnane wala hu</brother/sister></h1>
+
+<p>
+मैं एक Web Developer / Designer हूँ।
+यहाँ आप अपने बारे में छोटी सी जानकारी लिख सकते हैं। आपको किस तरह का डिज़ाइन बनवाना है?
+</p>
+
+<a href="#contact" class="btn">primethumb</a>
+
+<div class="profile-box">
+  <img src="myphoto.jpg.jpg" alt="Profile Photo" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
+</div>
+
+</section>
+
+<!-- About -->
+
+<section id="about">
+
+<h2 class="title">About Me</h2>
+
+<div class="about">
+
+<p>
+
+</p>
+
+</div>
+
+</section>
+
+<!-- Projects -->
+
+<section id="projects">
+
+<div class="project-container">
+
+  <div class="project">
+    <img src="project1.jpg" alt="my Design 1" style="width:100%; height:200px; object-fit:cover; border-radius:8px; margin-bottom:15px;">
+  <div class="project">
+  <h3>Project One</h3>
+  <img src="desingn.jpg1.jpg" alt="Design 1" style="width:100%; height:350px; object-fit:contain; border-radius:8px; margin:10px 0;">
+
+  <div class="project">
+    <img src="burger.jpg" alt="Burger Banner" style="width:100%; height:auto; max-height:350px; object-fit:contain; border-radius:8px; margin:10px 0;">
+
+  <div class="project">
+  <h3>Project Two</h3>
+  
+  <!-- बिना कटी वर्टिकल इमेजेस -->
+  <div class="project-three-images" style="display: flex; gap: 10px; margin: 16px 0;"></div>
+    <img src="idée Photoshop.jpg.jpg" style="width: 32%; height: 300px; object-fit: contain; border-radius: 6px;">
+    <img src="verticle drink.jpg.jpg" style="width: 32%; height: 300px; object-fit: contain; border-radius: 6px;"> 
+    <img src="thumbnail.jpg" style="width: 32%; height: 300px; object-fit: contain; border-radius: 6px;">
+    
+  </div>
+
+  <p>Details and features of your third project.</p>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- thankyou -->
+
+<section id="thankyou">
+
+<h2 class="title">Skills</h2>
+
+<div class="skills">
+
+<div class="skill">HTML</div>
+<div class="skill">CSS</div>
+<div class="skill">JavaScript</div>
+<div class="skill">React</div>
+<div class="skill">Python</div>
+<div class="skill">C++</div>
+
+</div>
+
+</section>
+
+<!-- Contact -->
+
+<section id="contact">
+
+<h2 class="title">Contact</h2>
+
+<div class="contact-container">
+
+<div class="social">
+
+<h3>Social Links</h3>
+
+<br>
+
+<a href="#">🌐 Website</a>
+
+<a href="#">📘 Facebook</a>
+
+<a href="#">📷 Instagram</a>
+
+<a href="#">💼 LinkedIn</a>
+
+<a href="#">💻 GitHub</a>
+
+</div>
+
+<form>
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Your Email">
+
+<textarea placeholder="Your Message"></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Your Name | All Rights Reserved
+
+</footer>
+
+</body>
+</html>
